@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Huffman Coding</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Dynamic Huffman Coding</h1>
+
+<form action="/predict" method="POST">
+    <input type="text" name="text" placeholder="Enter text" required>
+    <button type="submit">Run</button>
+</form>
+
+{% if original %}
+    <h2>Original:</h2>
+    <p>{{ original }}</p>
+
+    <h2>Encoded Bitstream:</h2>
+    <p>{{ encoded }}</p>
+
+    <h2>Decoded Text:</h2>
+    <p>{{ decoded }}</p>
+
+    <h2>Tree Evolution:</h2>
+    {% for img in steps %}
+        <img src="{{ img }}" class="tree-img">
+    {% endfor %}
+{% endif %}
+
+</div>
+
+</body>
+</html>
